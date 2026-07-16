@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isolated Accessibility Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .logo i {
+            color: #e74c3c;
+            margin-right: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .accessibility-btn {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white !important;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .accessibility-btn:hover {
+            background: linear-gradient(135deg, #8e44ad, #7d3c98);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Accessibility Modal Styles */
+        .accessibility-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .accessibility-panel.show {
+            display: flex;
+        }
+        
+        .accessibility-panel .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .accessibility-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .accessibility-panel-header h3 {
+            font-size: 1.4rem;
+            color: #666;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .close-accessibility-panel {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        
+        .close-accessibility-panel:hover {
+            background: #f0f0f0;
+        }
+        
+        .accessibility-options {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .accessibility-section h4 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .colorblind-filters,
+        .text-controls,
+        .other-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .filter-btn,
+        .text-btn,
+        .toggle-btn {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #666;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+        
+        .filter-btn:hover,
+        .text-btn:hover,
+        .toggle-btn:hover {
+            background: #f8f9fa;
+            border-color: #ccc;
+        }
+        
+        .filter-btn.active {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+        
+        .done-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .done-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1><i class="fas fa-globe-africa"></i> Travel 365 Days</h1>
+        </div>
+        <nav class="nav">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Explore</a>
+            <a href="#" class="nav-link">Plan & Book</a>
+            <a href="#" class="nav-link">About</a>
+            <button class="accessibility-btn" onclick="openAccessibilityModal()">
+                <i class="fas fa-universal-access"></i> Accessibility
+            </button>
+            <a href="#" class="nav-link" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; border-radius: 25px;">Login</a>
+        </nav>
+    </header>
+    
+    <div class="content">
+        <div class="hero">
+            <h1>Discover Ethiopia</h1>
+            <p>Experience the land of history, culture, and breathtaking landscapes</p>
+            <p><strong>Test the accessibility features by clicking the "Accessibility" button above!</strong></p>
+        </div>
+        
+        <h2>Test Content</h2>
+        <p>This content will change appearance when you apply accessibility filters.</p>
+        <p>Try different colorblind filters to see how they affect the colors and contrast.</p>
+        <p>The modal should stay open so you can compare different options easily.</p>
+        
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>Sample Card</h3>
+            <p>This is a sample card with different colors that will be affected by the accessibility filters.</p>
+            <button style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin: 5px;">Blue Button</button>
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin: 5px;">Green Button</button>
+            <button style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin: 5px;">Red Button</button>
+        </div>
+    </div>
+    
+    <!-- Accessibility Panel -->
+    <div class="accessibility-panel" id="accessibilityPanel">
+        <div class="container">
+            <div class="accessibility-panel-header">
+                <h3>Accessibility Options</h3>
+                <button class="close-accessibility-panel" onclick="closeAccessibilityModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="accessibility-options">
+                <div class="accessibility-section">
+                    <h4>Colorblind Options</h4>
+                    <div class="colorblind-filters">
+                        <button class="filter-btn active" onclick="applyAccessibilityFilter('normal')">Normal Vision</button>
+                        <button class="filter-btn" onclick="applyAccessibilityFilter('protanopia')">Protanopia (Red-blind)</button>
+                        <button class="filter-btn" onclick="applyAccessibilityFilter('deuteranopia')">Deuteranopia (Green-blind)</button>
+                        <button class="filter-btn" onclick="applyAccessibilityFilter('tritanopia')">Tritanopia (Blue-blind)</button>
+                        <button class="filter-btn" onclick="applyAccessibilityFilter('high-contrast')">High Contrast</button>
+                        <button class="filter-btn" onclick="applyAccessibilityFilter('monochrome')">Monochrome</button>
+                    </div>
+                </div>
+                <div class="accessibility-section">
+                    <h4>Text Options</h4>
+                    <div class="text-controls">
+                        <button class="text-btn" onclick="changeAccessibilityFontSize('increase')">Increase Font Size</button>
+                        <button class="text-btn" onclick="changeAccessibilityFontSize('decrease')">Decrease Font Size</button>
+                        <button class="text-btn" onclick="changeAccessibilityFontSize('reset')">Reset Font Size</button>
+                    </div>
+                </div>
+                <div class="accessibility-section">
+                    <h4>Other Options</h4>
+                    <div class="other-controls">
+                        <button class="toggle-btn">Reduce Animations</button>
+                        <button class="toggle-btn">Enhanced Focus</button>
+                    </div>
+                </div>
+                <div class="accessibility-section">
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="done-btn" onclick="closeAccessibilityModal()">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Isolated accessibility test loaded');
+        
+        // Simple working accessibility functions
+        function openAccessibilityModal() {
+            console.log('Opening accessibility modal');
+            const modal = document.getElementById('accessibilityPanel');
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                console.log('Modal should be visible now');
+            } else {
+                console.log('Modal element not found!');
+            }
+        }
+        
+        function closeAccessibilityModal() {
+            console.log('Closing accessibility modal');
+            const modal = document.getElementById('accessibilityPanel');
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        function applyAccessibilityFilter(filter) {
+            console.log('Applying filter:', filter);
+            
+            // Remove active class from all filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            // Apply the filter
+            document.body.style.filter = '';
+            
+            switch(filter) {
+                case 'normal':
+                    console.log('Applied normal vision');
+                    break;
+                case 'high-contrast':
+                    document.body.style.filter = 'contrast(200%) brightness(150%)';
+                    console.log('Applied high contrast');
+                    break;
+                case 'monochrome':
+                    document.body.style.filter = 'grayscale(100%) contrast(150%)';
+                    console.log('Applied monochrome');
+                    break;
+                case 'protanopia':
+                    document.body.style.filter = 'hue-rotate(30deg) saturate(0.7)';
+                    console.log('Applied protanopia');
+                    break;
+                case 'deuteranopia':
+                    document.body.style.filter = 'hue-rotate(-30deg) saturate(0.8)';
+                    console.log('Applied deuteranopia');
+                    break;
+                case 'tritanopia':
+                    document.body.style.filter = 'hue-rotate(90deg) saturate(0.6)';
+                    console.log('Applied tritanopia');
+                    break;
+            }
+            
+            // Save preference
+            localStorage.setItem('accessibilityFilter', filter);
+            
+            console.log('Filter applied successfully - modal stays open');
+            
+            // Modal stays open automatically - this is the key!
+        }
+        
+        function changeAccessibilityFontSize(action) {
+            console.log('Changing font size:', action);
+            
+            switch(action) {
+                case 'increase':
+                    document.body.style.fontSize = '1.2em';
+                    localStorage.setItem('accessibilityFontSize', '1.2em');
+                    break;
+                case 'decrease':
+                    document.body.style.fontSize = '0.9em';
+                    localStorage.setItem('accessibilityFontSize', '0.9em');
+                    break;
+                case 'reset':
+                    document.body.style.fontSize = '';
+                    localStorage.setItem('accessibilityFontSize', 'normal');
+                    break;
+            }
+            
+            console.log('Font size changed - modal stays open');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('accessibilityPanel').onclick = function(e) {
+            if (e.target === this) {
+                closeAccessibilityModal();
+            }
+        };
+        
+        // Prevent modal content clicks from closing modal
+        document.querySelector('.accessibility-panel .container').onclick = function(e) {
+            e.stopPropagation();
+        };
+        
+        // Load saved settings on page load
+        window.addEventListener('load', function() {
+            const savedFilter = localStorage.getItem('accessibilityFilter');
+            if (savedFilter && savedFilter !== 'normal') {
+                console.log('Loading saved filter:', savedFilter);
+                applyAccessibilityFilter(savedFilter);
+            }
+            
+            const savedFontSize = localStorage.getItem('accessibilityFontSize');
+            if (savedFontSize && savedFontSize !== 'normal') {
+                console.log('Loading saved font size:', savedFontSize);
+                document.body.style.fontSize = savedFontSize;
+            }
+        });
+        
+        console.log('Isolated accessibility test setup complete');
+    </script>
+</body>
+</html>

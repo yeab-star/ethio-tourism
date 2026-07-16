@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-item { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+        .language-selector { margin: 20px 0; }
+        button { margin: 5px; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Translation System Test</h1>
+    
+    <div class="language-selector">
+        <h3>Select Language:</h3>
+        <button onclick="testLanguage('en')">English</button>
+        <button onclick="testLanguage('am')">Amharic (አማርኛ)</button>
+        <button onclick="testLanguage('ar')">Arabic (العربية)</button>
+        <button onclick="testLanguage('es')">Spanish (Español)</button>
+        <button onclick="testLanguage('fr')">French (Français)</button>
+    </div>
+    
+    <div class="test-item">
+        <strong>Site Title:</strong> <span data-translate="site-title">Travel 365 Days</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Navigation Home:</strong> <span data-translate="nav-home">Home</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Navigation Explore:</strong> <span data-translate="nav-explore">Explore Ethiopia</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Navigation Accessibility:</strong> <span data-translate="nav-accessibility">Accessibility</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Hero Title:</strong> <span data-translate="hero-title-1">Discover Ethiopia</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Hero Subtitle:</strong> <span data-translate="hero-subtitle-1">Experience the land of history, culture, and breathtaking landscapes</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Accessibility Title:</strong> <span data-translate="accessibility-title">Accessibility Options</span>
+    </div>
+    
+    <div class="test-item">
+        <strong>Book Now Button:</strong> <span data-translate="btn-book-now">Book Now</span>
+    </div>
+
+    <script src="language-selector.js"></script>
+    <script>
+        // Simple test function
+        function testLanguage(langCode) {
+            console.log('Testing language:', langCode);
+            
+            // Create a simple language bar instance for testing
+            const testTranslations = {
+                en: {
+                    'site-title': 'Travel 365 Days',
+                    'nav-home': 'Home',
+                    'nav-explore': 'Explore Ethiopia',
+                    'nav-accessibility': 'Accessibility',
+                    'hero-title-1': 'Discover Ethiopia',
+                    'hero-subtitle-1': 'Experience the land of history, culture, and breathtaking landscapes',
+                    'accessibility-title': 'Accessibility Options',
+                    'btn-book-now': 'Book Now'
+                },
+                am: {
+                    'site-title': 'ጉዞ 365 ቀናት',
+                    'nav-home': 'መነሻ',
+                    'nav-explore': 'ኢትዮጵያን ያስሱ',
+                    'nav-accessibility': 'ተደራሽነት',
+                    'hero-title-1': 'ኢትዮጵያን ያግኙ',
+                    'hero-subtitle-1': 'የታሪክ፣ የባህል እና የሚያስደንቅ መልክዓ ምድርን ይለማመዱ',
+                    'accessibility-title': 'የተደራሽነት አማራጮች',
+                    'btn-book-now': 'አሁን ይመዝግቡ'
+                },
+                ar: {
+                    'site-title': 'السفر 365 يوم',
+                    'nav-home': 'الرئيسية',
+                    'nav-explore': 'استكشف إثيوبيا',
+                    'nav-accessibility': 'إمكانية الوصول',
+                    'hero-title-1': 'اكتشف إثيوبيا',
+                    'hero-subtitle-1': 'اختبر أرض التاريخ والثقافة والمناظر الطبيعية الخلابة',
+                    'accessibility-title': 'خيارات إمكانية الوصول',
+                    'btn-book-now': 'احجز الآن'
+                },
+                es: {
+                    'site-title': 'Viajes 365 Días',
+                    'nav-home': 'Inicio',
+                    'nav-explore': 'Explorar Etiopía',
+                    'nav-accessibility': 'Accesibilidad',
+                    'hero-title-1': 'Descubrir Etiopía',
+                    'hero-subtitle-1': 'Experimenta la tierra de historia, cultura y paisajes impresionantes',
+                    'accessibility-title': 'Opciones de Accesibilidad',
+                    'btn-book-now': 'Reservar ahora'
+                },
+                fr: {
+                    'site-title': 'Voyage 365 Jours',
+                    'nav-home': 'Accueil',
+                    'nav-explore': 'Explorer l\'Éthiopie',
+                    'nav-accessibility': 'Accessibilité',
+                    'hero-title-1': 'Découvrir l\'Éthiopie',
+                    'hero-subtitle-1': 'Découvrez la terre d\'histoire, de culture et de paysages à couper le souffle',
+                    'accessibility-title': 'Options d\'Accessibilité',
+                    'btn-book-now': 'Réserver maintenant'
+                }
+            };
+            
+            const translations = testTranslations[langCode] || testTranslations.en;
+            
+            // Translate all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[key]) {
+                    element.textContent = translations[key];
+                    console.log(`Translated ${key}: ${translations[key]}`);
+                }
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = langCode;
+            
+            // Handle RTL languages
+            if (langCode === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.body.style.direction = 'rtl';
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.body.style.direction = 'ltr';
+            }
+            
+            console.log(`Language changed to: ${langCode}`);
+        }
+        
+        // Test English by default
+        testLanguage('en');
+    </script>
+</body>
+</html>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .language-buttons { margin: 20px 0; }
+        button { margin: 5px; padding: 10px 15px; cursor: pointer; }
+        .debug-info { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+        .translation-test { margin: 10px 0; padding: 10px; background: #fff; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Translation System Debug Test</h1>
+    
+    <div class="test-section">
+        <h3>Language Selection Test</h3>
+        <div class="language-buttons">
+            <button onclick="testDirectTranslation('en')">English</button>
+            <button onclick="testDirectTranslation('am')">Amharic</button>
+            <button onclick="testDirectTranslation('ar')">Arabic</button>
+            <button onclick="testDirectTranslation('es')">Spanish</button>
+            <button onclick="testDirectTranslation('fr')">French</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Translation Test Elements</h3>
+        <div class="translation-test">
+            <strong>Site Title:</strong> <span data-translate="site-title">Travel 365 Days</span>
+        </div>
+        <div class="translation-test">
+            <strong>Navigation Home:</strong> <span data-translate="nav-home">Home</span>
+        </div>
+        <div class="translation-test">
+            <strong>Navigation Explore:</strong> <span data-translate="nav-explore">Explore Ethiopia</span>
+        </div>
+        <div class="translation-test">
+            <strong>Hero Title:</strong> <span data-translate="hero-title-1">Discover Ethiopia</span>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Debug Information</h3>
+        <div id="debug-output" class="debug-info">
+            Debug information will appear here...
+        </div>
+    </div>
+
+    <script src="language-selector.js"></script>
+    <script>
+        let debugOutput = document.getElementById('debug-output');
+        
+        function log(message) {
+            console.log(message);
+            debugOutput.innerHTML += message + '<br>';
+        }
+        
+        function testDirectTranslation(langCode) {
+            log(`\n=== Testing ${langCode} ===`);
+            
+            // Test if LanguageBar class exists
+            if (typeof LanguageBar === 'undefined') {
+                log('ERROR: LanguageBar class not found!');
+                return;
+            }
+            
+            // Create a test instance
+            try {
+                const testBar = new LanguageBar();
+                log('LanguageBar instance created successfully');
+                
+                // Check if translations exist
+                if (testBar.translations) {
+                    log('Translations object exists');
+                    log('Available languages: ' + Object.keys(testBar.translations).join(', '));
+                    
+                    if (testBar.translations[langCode]) {
+                        log(`${langCode} translations found`);
+                        log(`Sample translation (nav-home): ${testBar.translations[langCode]['nav-home']}`);
+                        
+                        // Test translation
+                        testBar.selectLanguage(langCode);
+                        log(`Translation to ${langCode} attempted`);
+                    } else {
+                        log(`ERROR: No translations found for ${langCode}`);
+                    }
+                } else {
+                    log('ERROR: No translations object found');
+                }
+            } catch (error) {
+                log('ERROR creating LanguageBar: ' + error.message);
+            }
+        }
+        
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Page loaded, testing translation system...');
+            
+            // Test if the script loaded properly
+            if (typeof LanguageBar !== 'undefined') {
+                log('LanguageBar class is available');
+                
+                // Create instance and test
+                try {
+                    const testInstance = new LanguageBar();
+                    log('Test instance created');
+                    log('Available languages: ' + Object.keys(testInstance.translations).join(', '));
+                    
+                    // Test each language
+                    ['en', 'am', 'ar', 'es', 'fr'].forEach(lang => {
+                        if (testInstance.translations[lang]) {
+                            log(`${lang}: ✓ Available (sample: ${testInstance.translations[lang]['nav-home'] || 'missing nav-home'})`);
+                        } else {
+                            log(`${lang}: ✗ Missing`);
+                        }
+                    });
+                } catch (error) {
+                    log('Error testing: ' + error.message);
+                }
+            } else {
+                log('ERROR: LanguageBar class not available');
+            }
+        });
+    </script>
+</body>
+</html>

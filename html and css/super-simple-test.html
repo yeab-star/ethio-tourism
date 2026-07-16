@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Simple Filter Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition: filter 0.3s ease;
+        }
+        
+        .test-content {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .normal { background: #6c757d; color: white; }
+        .contrast { background: #007bff; color: white; }
+        .mono { background: #28a745; color: white; }
+        .red { background: #dc3545; color: white; }
+        .green { background: #28a745; color: white; }
+        .blue { background: #17a2b8; color: white; }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Super Simple Filter Test</h1>
+    
+    <div class="status" id="status">
+        Current filter: Normal Vision
+    </div>
+    
+    <div class="test-content">
+        <h2>Colorful Test Content</h2>
+        <p>This content has multiple colors that should change when filters are applied.</p>
+        <p>If the filters work, you should see dramatic changes in colors and contrast.</p>
+    </div>
+    
+    <div class="buttons">
+        <button class="normal" onclick="testFilter('normal')">Normal Vision</button>
+        <button class="contrast" onclick="testFilter('high-contrast')">High Contrast</button>
+        <button class="mono" onclick="testFilter('monochrome')">Monochrome</button>
+        <button class="red" onclick="testFilter('protanopia')">Protanopia (Red-blind)</button>
+        <button class="green" onclick="testFilter('deuteranopia')">Deuteranopia (Green-blind)</button>
+        <button class="blue" onclick="testFilter('tritanopia')">Tritanopia (Blue-blind)</button>
+    </div>
+    
+    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; border: 1px solid #ffeaa7;">
+        <h3>Test Instructions:</h3>
+        <ol>
+            <li>Open browser console (F12) to see debug messages</li>
+            <li>Click each button and watch for color changes</li>
+            <li>The "High Contrast" should make everything very bright</li>
+            <li>The "Monochrome" should turn everything grayscale</li>
+            <li>The colorblind filters should shift colors</li>
+        </ol>
+    </div>
+
+    <script>
+        console.log('Super simple test loaded');
+        
+        function testFilter(filter) {
+            console.log('Testing filter:', filter);
+            
+            // Update status
+            const status = document.getElementById('status');
+            status.textContent = 'Current filter: ' + filter;
+            
+            // Clear any existing filter
+            document.body.style.filter = '';
+            console.log('Cleared existing filter');
+            
+            // Apply new filter
+            switch(filter) {
+                case 'normal':
+                    console.log('Applying normal vision (no filter)');
+                    status.textContent = 'Current filter: Normal Vision';
+                    break;
+                    
+                case 'high-contrast':
+                    console.log('Applying high contrast filter');
+                    document.body.style.filter = 'contrast(300%) brightness(200%)';
+                    status.textContent = 'Current filter: High Contrast (should be very bright!)';
+                    break;
+                    
+                case 'monochrome':
+                    console.log('Applying monochrome filter');
+                    document.body.style.filter = 'grayscale(100%) contrast(150%)';
+                    status.textContent = 'Current filter: Monochrome (should be grayscale)';
+                    break;
+                    
+                case 'protanopia':
+                    console.log('Applying protanopia filter');
+                    document.body.style.filter = 'hue-rotate(30deg) saturate(0.7)';
+                    status.textContent = 'Current filter: Protanopia (red-blind simulation)';
+                    break;
+                    
+                case 'deuteranopia':
+                    console.log('Applying deuteranopia filter');
+                    document.body.style.filter = 'hue-rotate(-30deg) saturate(0.8)';
+                    status.textContent = 'Current filter: Deuteranopia (green-blind simulation)';
+                    break;
+                    
+                case 'tritanopia':
+                    console.log('Applying tritanopia filter');
+                    document.body.style.filter = 'hue-rotate(90deg) saturate(0.6)';
+                    status.textContent = 'Current filter: Tritanopia (blue-blind simulation)';
+                    break;
+                    
+                default:
+                    console.log('Unknown filter:', filter);
+                    status.textContent = 'Current filter: Unknown';
+            }
+            
+            // Log the final filter value
+            console.log('Final body filter style:', document.body.style.filter);
+            
+            // Test if CSS filters are supported
+            if (document.body.style.filter !== undefined) {
+                console.log('CSS filters are supported by this browser');
+            } else {
+                console.log('WARNING: CSS filters may not be supported by this browser');
+            }
+        }
+        
+        // Test CSS filter support on load
+        window.addEventListener('load', function() {
+            console.log('Page loaded, testing CSS filter support...');
+            
+            // Test basic filter support
+            const testElement = document.createElement('div');
+            testElement.style.filter = 'grayscale(100%)';
+            
+            if (testElement.style.filter === 'grayscale(100%)') {
+                console.log('✅ CSS filters are supported');
+            } else {
+                console.log('❌ CSS filters are NOT supported in this browser');
+                document.getElementById('status').innerHTML = '<strong style="color: red;">WARNING: CSS filters not supported in this browser!</strong>';
+            }
+            
+            console.log('Browser:', navigator.userAgent);
+        });
+        
+        console.log('Super simple test setup complete');
+    </script>
+</body>
+</html>

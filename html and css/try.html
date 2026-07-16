@@ -1,0 +1,89 @@
+
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card video,
+    .card iframe {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border: none;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #1e40af;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Discover Ethiopia by Video 🎥</h1>
+    <p>Explore top destinations through immersive videos</p>
+  </header>
+
+  <section class="grid">
+    <!-- Destination 1 -->
+    <div class="card">
+      <!-- Local MP4 Video -->
+      <video controls>
+        <source src="vid.1.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+      <div class="card-content">
+        <h3>Lalibela Rock-Hewn Churches</h3>
+        <p>Famous for its monolithic rock-hewn churches carved from solid stone.</p>
+      </div>
+    </div>
+
+  
+
+    <!-- Destination 3 -->
+    <div class="card">
+      <video controls>
+        <source src="vid.2.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+      <div class="card-content">
+        <h3>Axum Obelisks</h3>
+        <p>Historic obelisks and ruins of the ancient Kingdom of Aksum.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

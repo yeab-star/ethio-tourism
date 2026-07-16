@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Simple Accessibility Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .test-area {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .color-boxes {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-box {
+            width: 100px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        .red-box { background: #e74c3c; }
+        .green-box { background: #27ae60; }
+        .blue-box { background: #3498db; }
+        .yellow-box { background: #f39c12; color: black; }
+        
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            background: #007bff;
+            color: white;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        .status {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Working Simple Accessibility Test</h1>
+    
+    <div class="status" id="status">
+        Status: Ready - Original colors and font size
+    </div>
+    
+    <div class="instructions">
+        <h3>Test Instructions:</h3>
+        <p><strong>Color Tests:</strong> Click the color filter buttons and watch the colored boxes change</p>
+        <p><strong>Font Tests:</strong> Click the font size buttons and watch this text change size</p>
+        <p><strong>Expected Results:</strong></p>
+        <ul>
+            <li>Monochrome: All colors turn gray</li>
+            <li>High Contrast: Everything becomes very bright</li>
+            <li>Colorblind filters: Colors shift noticeably</li>
+            <li>Font buttons: Text gets bigger/smaller</li>
+        </ul>
+    </div>
+    
+    <div class="test-area">
+        <h3>Color Test Area</h3>
+        <div class="color-boxes">
+            <div class="color-box red-box">RED</div>
+            <div class="color-box green-box">GREEN</div>
+            <div class="color-box blue-box">BLUE</div>
+            <div class="color-box yellow-box">YELLOW</div>
+        </div>
+        
+        <div>
+            <h4>Color Filters:</h4>
+            <button onclick="applyFilter('normal')">Normal</button>
+            <button onclick="applyFilter('monochrome')">Monochrome</button>
+            <button onclick="applyFilter('high-contrast')">High Contrast</button>
+            <button onclick="applyFilter('protanopia')">Protanopia</button>
+            <button onclick="applyFilter('deuteranopia')">Deuteranopia</button>
+            <button onclick="applyFilter('tritanopia')">Tritanopia</button>
+        </div>
+    </div>
+    
+    <div class="test-area">
+        <h3>Font Size Test Area</h3>
+        <p>This text should change size when you click the font buttons below.</p>
+        
+        <div>
+            <h4>Font Size Controls:</h4>
+            <button onclick="changeFontSize('increase')">Increase Font</button>
+            <button onclick="changeFontSize('decrease')">Decrease Font</button>
+            <button onclick="changeFontSize('reset')">Reset Font</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('Working simple test loaded');
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = 'Status: ' + message;
+            console.log('Status:', message);
+        }
+        
+        function applyFilter(filter) {
+            console.log('Applying filter:', filter);
+            
+            // Clear any existing filters
+            document.body.style.filter = '';
+            
+            switch(filter) {
+                case 'normal':
+                    updateStatus('Normal vision - original colors');
+                    break;
+                    
+                case 'monochrome':
+                    document.body.style.filter = 'grayscale(100%)';
+                    updateStatus('Monochrome - everything should be gray');
+                    break;
+                    
+                case 'high-contrast':
+                    document.body.style.filter = 'contrast(200%) brightness(150%)';
+                    updateStatus('High contrast - everything should be brighter');
+                    break;
+                    
+                case 'protanopia':
+                    document.body.style.filter = 'hue-rotate(30deg) saturate(0.8)';
+                    updateStatus('Protanopia - colors shifted for red-blind simulation');
+                    break;
+                    
+                case 'deuteranopia':
+                    document.body.style.filter = 'hue-rotate(-30deg) saturate(0.8)';
+                    updateStatus('Deuteranopia - colors shifted for green-blind simulation');
+                    break;
+                    
+                case 'tritanopia':
+                    document.body.style.filter = 'hue-rotate(90deg) saturate(0.8)';
+                    updateStatus('Tritanopia - colors shifted for blue-blind simulation');
+                    break;
+            }
+            
+            console.log('Filter applied:', filter);
+        }
+        
+        function changeFontSize(action) {
+            console.log('Changing font size:', action);
+            
+            switch(action) {
+                case 'increase':
+                    document.body.style.fontSize = '1.2em';
+                    updateStatus('Font size increased to 1.2em');
+                    break;
+                    
+                case 'decrease':
+                    document.body.style.fontSize = '0.9em';
+                    updateStatus('Font size decreased to 0.9em');
+                    break;
+                    
+                case 'reset':
+                    document.body.style.fontSize = '';
+                    updateStatus('Font size reset to normal');
+                    break;
+            }
+            
+            console.log('Font size changed:', action);
+        }
+        
+        // Test on load
+        window.addEventListener('load', function() {
+            console.log('Page loaded - ready for testing');
+            updateStatus('Ready - Click buttons to test functionality');
+        });
+    </script>
+</body>
+</html>

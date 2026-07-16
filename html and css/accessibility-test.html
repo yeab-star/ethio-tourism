@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .test-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .filter-btn {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .filter-btn.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .close-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Accessibility Test</h1>
+    <p>This is a simple test to debug the accessibility modal issue.</p>
+    
+    <button class="test-btn" id="openModal">Open Accessibility Options</button>
+    
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <h3>Accessibility Options</h3>
+            
+            <button class="filter-btn active" data-filter="normal">Normal Vision</button>
+            <button class="filter-btn" data-filter="high-contrast">High Contrast</button>
+            <button class="filter-btn" data-filter="monochrome">Monochrome</button>
+            <button class="filter-btn" data-filter="protanopia">Protanopia (Red-blind)</button>
+            
+            <button class="close-btn" id="closeModal">Done</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('Test page loaded');
+        
+        const openBtn = document.getElementById('openModal');
+        const modal = document.getElementById('testModal');
+        const closeBtn = document.getElementById('closeModal');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        // Open modal
+        openBtn.onclick = function() {
+            console.log('Opening modal');
+            modal.classList.add('active');
+            modal.style.display = 'flex';
+        };
+        
+        // Close modal
+        closeBtn.onclick = function() {
+            console.log('Closing modal');
+            modal.classList.remove('active');
+            modal.style.display = 'none';
+        };
+        
+        // Close on background click
+        modal.onclick = function(e) {
+            if (e.target === modal) {
+                console.log('Closing modal via background click');
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+            }
+        };
+        
+        // Prevent modal content clicks from closing modal
+        modal.querySelector('.modal-content').onclick = function(e) {
+            e.stopPropagation();
+        };
+        
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.onclick = function(e) {
+                console.log('Filter clicked:', this.dataset.filter);
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Remove active from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                
+                // Add active to clicked button
+                this.classList.add('active');
+                
+                // Apply filter
+                const filter = this.dataset.filter;
+                switch(filter) {
+                    case 'normal':
+                        document.body.style.filter = '';
+                        break;
+                    case 'high-contrast':
+                        document.body.style.filter = 'contrast(200%) brightness(150%)';
+                        break;
+                    case 'monochrome':
+                        document.body.style.filter = 'grayscale(100%)';
+                        break;
+                    case 'protanopia':
+                        document.body.style.filter = 'hue-rotate(30deg) saturate(0.7)';
+                        break;
+                }
+                
+                console.log('Filter applied, modal should stay open');
+                
+                // Explicitly keep modal open
+                modal.classList.add('active');
+                modal.style.display = 'flex';
+                
+                return false;
+            };
+        });
+        
+        console.log('Test page setup complete');
+    </script>
+</body>
+</html>

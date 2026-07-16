@@ -1,0 +1,106 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+header {
+  background: #8c8e90;
+  background: linear-gradient(to right, #b5b5b6, #5b5c5d);
+  color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: auto;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+  color: #ffdd57;
+}
+
+
+/* Map Section */
+.map-section {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f4f7fb;
+}
+
+.map-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.map-section p {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+/* Buttons */
+.map-buttons {
+  margin-bottom: 25px;
+}
+
+.map-buttons button {
+  background: #1e3c72;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  margin: 0 8px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.map-buttons button:hover {
+  background: #2a5298;
+  transform: scale(1.05);
+}
+
+.map-buttons button.active {
+  background: #ffdd57;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Map Container */
+.map-container {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.map-container iframe, 
+.map-container img {
+  width: 100%;
+  height: 450px;
+  display: block;
+}
+
+
+
+
+
+

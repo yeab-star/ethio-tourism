@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="page-title-destinations">Travel 365 Days - Ethiopia Destinations</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="language-selector.js"></script>
+  <style>
+    /* Background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url(first2.jpg) no-repeat center center/cover;
+      min-height: 100vh;
+      color: #9b9898;
+    }
+
+    /* Overlay effect for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: none;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: rgba(0,0,0,0.7);
+      color: white;
+      position: sticky;
+      top: 0;
+      height: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    /* Main Container */
+    .container {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Search bar */
+    .search-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .search-section input {
+      width: 60%;
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Category filter buttons */
+    .categories {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .categories button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #fff;
+      color: #00695c;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .categories button:hover {
+      background: #26a69a;
+      color: white;
+    }
+
+    /* Cards Grid */
+    .cards-container {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      color: #00695c;
+      margin: 10px 0;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="modern-header">
+    <div class="nav-container">
+      <div class="logo">
+        <h1><i class="fas fa-globe-africa"></i> <span data-translate="site-title">Travel 365 Days</span></h1>
+      </div>
+      <nav class="main-nav">
+        <a href="first.html" class="nav-link" data-translate="nav-home">Home</a>
+        <a href="five.html" class="nav-link active" data-translate="nav-explore">Explore Ethiopia</a>
+        <a href="four.html" class="nav-link" data-translate="nav-things">Things to Do</a>
+        <a href="thre.html" class="nav-link" data-translate="nav-plan">Plan & Book</a>
+        <a href="second.html" class="nav-link" data-translate="nav-about">About</a>
+        
+        <!-- Language Button -->
+        <button class="nav-link language-btn" id="languageBtn" data-translate="nav-language">
+          <i class="fas fa-globe"></i> Language
+        </button>
+
+        <!-- Accessibility Button -->
+        <button class="nav-link accessibility-btn" id="accessibilityBtn" data-translate="nav-accessibility">
+          <i class="fas fa-universal-access"></i> Accessibility
+        </button>
+
+        <a href="log.html" class="nav-link login-btn" data-translate="nav-login">Login</a>
+      </nav>
+      <div class="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language Bar -->
+  <div class="language-bar" id="languageBar">
+    <div class="container">
+      <div class="language-bar-header">
+        <h3>Select your language:</h3>
+        <button class="close-lang-bar" id="closeLangBar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="language-grid">
+        <div class="language-column">
+          <a href="#" class="lang-item" data-lang="ar">
+            <span class="lang-text">العربية</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="am">
+            <span class="lang-text">አማርኛ</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="zh">
+            <span class="lang-text">中文</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="nl">
+            <span class="lang-text">Nederlands</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="fr">
+            <span class="lang-text">français</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="de">
+            <span class="lang-text">Deutsch</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="it">
+            <span class="lang-text">Italiano</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="ja">
+            <span class="lang-text">日本語 (にほんご)</span>
+          </a>
+        </div>
+        <div class="language-column">
+          <a href="#" class="lang-item active" data-lang="en">
+            <span class="lang-text">English</span>
+            <i class="fas fa-check"></i>
+          </a>
+          <a href="#" class="lang-item" data-lang="ko">
+            <span class="lang-text">한국어</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="pl">
+            <span class="lang-text">Polski</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="pt">
+            <span class="lang-text">Português</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="ru">
+            <span class="lang-text">русский</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="es">
+            <span class="lang-text">Español</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="tr">
+            <span class="lang-text">Türk</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility Panel -->
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <div class="container">
+      <div class="accessibility-panel-header">
+        <h3 data-translate="accessibility-title">Accessibility Options</h3>
+        <button class="close-accessibility-panel" id="closeAccessibilityPanel">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="accessibility-options">
+        <div class="accessibility-section">
+          <h4 data-translate="colorblind-options">Colorblind Options</h4>
+          <div class="colorblind-filters">
+            <button class="filter-btn active" data-filter="normal" data-translate="normal-vision">Normal Vision</button>
+            <button class="filter-btn" data-filter="protanopia" data-translate="protanopia">Protanopia (Red-blind)</button>
+            <button class="filter-btn" data-filter="deuteranopia" data-translate="deuteranopia">Deuteranopia (Green-blind)</button>
+            <button class="filter-btn" data-filter="tritanopia" data-translate="tritanopia">Tritanopia (Blue-blind)</button>
+            <button class="filter-btn" data-filter="high-contrast" data-translate="high-contrast">High Contrast</button>
+            <button class="filter-btn" data-filter="monochrome" data-translate="monochrome">Monochrome</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <h4 data-translate="text-options">Text Options</h4>
+          <div class="text-controls">
+            <button class="text-btn" id="increaseFontSize" data-translate="increase-font">Increase Font Size</button>
+            <button class="text-btn" id="decreaseFontSize" data-translate="decrease-font">Decrease Font Size</button>
+            <button class="text-btn" id="resetFontSize" data-translate="reset-font">Reset Font Size</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <h4 data-translate="other-options">Other Options</h4>
+          <div class="other-controls">
+            <button class="toggle-btn" id="toggleAnimations" data-translate="toggle-animations">Reduce Animations</button>
+            <button class="toggle-btn" id="toggleFocus" data-translate="toggle-focus">Enhanced Focus</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="text-btn" id="doneAccessibilityBtn" style="background: #28a745; color: white; border-color: #28a745; padding: 12px 30px; font-weight: 500;">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Filters for Colorblind Simulation -->
+  <svg class="colorblind-filters-svg">
+    <defs>
+      <!-- Protanopia Filter (Red-blind) -->
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
+                                             0.558 0.442 0 0 0
+                                             0 0.242 0.758 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+      
+      <!-- Deuteranopia Filter (Green-blind) -->
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
+                                             0.7 0.3 0 0 0
+                                             0 0.3 0.7 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+      
+      <!-- Tritanopia Filter (Blue-blind) -->
+      <filter id="tritanopia-filter">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0
+                                             0 0.433 0.567 0 0
+                                             0 0.475 0.525 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <!-- Search -->
+    <div class="search-section">
+      <input type="text" id="search" placeholder="Search destinations..." data-translate-placeholder="search-destinations">
+      <div class="categories">
+        <button data-category="all" data-translate="category-all">All</button>
+        <button data-category="north" data-translate="category-north">North Ethiopia</button>
+        <button data-category="south" data-translate="category-south">South Ethiopia</button>
+        <button data-category="west" data-translate="category-west">West Ethiopia</button>
+        <button data-category="east" data-translate="category-east">East Ethiopia</button>
+        <button data-category="unesco" data-translate="category-unesco">UNESCO Heritage</button>
+      </div>
+    </div>
+
+    <!-- Destination Cards -->
+    <main class="cards-container" id="cards">
+      <!-- Example destinations -->
+      <div class="card" data-category="north unesco" data-name="Lalibela">
+        <img src="lalibela.jpg" alt="Lalibela">
+        <div class="card-content">
+          <h3 data-translate="dest-lalibela-title">Lalibela</h3>
+          <p data-translate="dest-lalibela-description">Famous for its rock-hewn churches, a UNESCO World Heritage Site.</p>
+        </div>
+      </div>
+
+      <div class="card" data-category="north unesco" data-name="Aksum">
+        <img src="axum.jpg" alt="Aksum">
+        <div class="card-content">
+          <h3 data-translate="dest-aksum-title">Aksum</h3>
+          <p data-translate="dest-aksum-description">Ancient obelisks and legendary Ark of the Covenant.</p>
+        </div>
+      </div>
+
+      <div class="card" data-category="north" data-name="Gondar">
+        <img src="fasil.jpg" alt="Gondar">
+        <div class="card-content">
+          <h3 data-translate="dest-gondar-title">Gondar</h3>
+          <p data-translate="dest-gondar-description">The Camelot of Africa with castles and royal heritage.</p>
+        </div>
+      </div>
+
+      <div class="card" data-category="east unesco" data-name="Harar">
+        <img src="harar.jpg" alt="Harar">
+        <div class="card-content">
+          <h3 data-translate="dest-harar-title">Harar</h3>
+          <p data-translate="dest-harar-description">The walled city with hyena feeding traditions and colorful markets.</p>
+        </div>
+      </div>
+
+      <div class="card" data-category="south" data-name="Omo Valley">
+        <img src="omo.jpg" alt="Omo Valley">
+        <div class="card-content">
+          <h3 data-translate="dest-omo-title">Omo Valley</h3>
+          <p data-translate="dest-omo-description">A cultural mosaic of diverse tribes and traditions.</p>
+        </div>
+      </div>
+
+      <div class="card" data-category="west" data-name="Blue Nile Falls">
+        <img src="bluenile.jpg" alt="Blue Nile Falls">
+        <div class="card-content">
+          <h3 data-translate="dest-bluenile-title">Blue Nile Falls</h3>
+          <p data-translate="dest-bluenile-description">Known locally as “Tis Issat”, the smoking water of Ethiopia.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    const categoryButtons = document.querySelectorAll(".categories button");
+
+    // Search filter
+    searchInput.addEventListener("keyup", function () {
+      const query = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(query) ? "block" : "none";
+      });
+    });
+
+    // Category filter
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.category;
+        cards.forEach(card => {
+          if (category === "all" || card.dataset.category.includes(category)) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

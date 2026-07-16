@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title data-translate="page-title-booking">Travel 365 Days - Flexible Booking</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="language-selector.js"></script>
+<style>
+
+
+  
+  body{margin:0;font-family:'Segoe UI',sans-serif;background:#f4f7fb;color:#111}
+  header{background:linear-gradient(90deg,#a8aaaf,#878889);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:1.4rem;margin:0}
+  nav a{color:#fff;margin:0 10px;text-decoration:none}
+  nav a:hover{color:#ffdd57}
+  .container{max-width:1200px;margin:40px auto;display:flex;gap:20px;padding:0 16px}
+  .booking{flex:3;background:#fff;padding:24px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .summary{flex:1;background:#fff;padding:20px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);position:sticky;top:20px;height:fit-content}
+  
+  /* Tabs */
+  .tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+  .tabs button{border:none;background:none;padding:12px 16px;cursor:pointer;font-weight:600;transition:.3s}
+  .tabs button.active{border-bottom:3px solid #1e3c72;color:#1e3c72}
+
+  .tab-content{display:none;animation:fade 0.3s ease}
+  .tab-content.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:#f9fafc;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;border:1px solid #e5e7eb}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .card img{width:100%;height:140px;object-fit:cover}
+  .card .c-body{padding:12px}
+  .card .title{font-weight:700;margin:4px 0}
+  .card .desc{font-size:.9rem;color:#6b7280;margin:0}
+  .card.active{border:2px solid #1e3c72}
+
+  label{display:block;margin:8px 0 4px;font-weight:600}
+  input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:12px}
+
+  .summary h3{margin-top:0;margin-bottom:12px}
+  .summary-item{margin-bottom:10px}
+  .summary-item strong{color:#1e3c72}
+  .total{margin-top:12px;font-weight:700}
+
+  .btn{padding:10px 18px;border-radius:20px;border:none;cursor:pointer;margin-top:10px;background:#1e3c72;color:#fff;transition:.3s}
+  .btn:hover{background:#2a5298}
+  body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: url(first2.jpg) no-repeat center center fixed;
+  background-size: cover;
+  color:#111;
+}
+/* Make only Tour Guide images circular */
+#guide .card img {
+  width: 150px;         /* adjust size */
+  height: 150px;
+  border-radius: 50%;   /* makes it round */
+  object-fit: cover;    /* ensures no stretching */
+  margin: 10px auto;    /* center inside the card */
+  display: block;
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Header / Navbar -->
+<header class="modern-header">
+  <div class="nav-container">
+    <div class="logo">
+      <h1><i class="fas fa-globe-africa"></i> <span data-translate="site-title">Travel 365 Days</span></h1>
+    </div>
+    <nav class="main-nav">
+      <a href="first.html" class="nav-link" data-translate="nav-home">Home</a>
+      <a href="five.html" class="nav-link" data-translate="nav-explore">Explore Ethiopia</a>
+      <a href="four.html" class="nav-link active" data-translate="nav-things">Things to Do</a>
+      <a href="thre.html" class="nav-link" data-translate="nav-plan">Plan & Book</a>
+      <a href="second.html" class="nav-link" data-translate="nav-about">About</a>
+      
+      <!-- Language Button -->
+      <button class="nav-link language-btn" id="languageBtn" data-translate="nav-language">
+        <i class="fas fa-globe"></i> Language
+      </button>
+
+      <!-- Accessibility Button -->
+      <button class="nav-link accessibility-btn" id="accessibilityBtn" data-translate="nav-accessibility">
+        <i class="fas fa-universal-access"></i> Accessibility
+      </button>
+
+      <a href="log.html" class="nav-link login-btn" data-translate="nav-login">Login</a>
+    </nav>
+    <div class="mobile-menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Language Bar -->
+<div class="language-bar" id="languageBar">
+  <div class="container">
+    <div class="language-bar-header">
+      <h3>Select your language:</h3>
+      <button class="close-lang-bar" id="closeLangBar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="language-grid">
+      <div class="language-column">
+        <a href="#" class="lang-item" data-lang="ar">
+          <span class="lang-text">العربية</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="am">
+          <span class="lang-text">አማርኛ</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="zh">
+          <span class="lang-text">中文</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="nl">
+          <span class="lang-text">Nederlands</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="fr">
+          <span class="lang-text">français</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="de">
+          <span class="lang-text">Deutsch</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="it">
+          <span class="lang-text">Italiano</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="ja">
+          <span class="lang-text">日本語 (にほんご)</span>
+        </a>
+      </div>
+      <div class="language-column">
+        <a href="#" class="lang-item active" data-lang="en">
+          <span class="lang-text">English</span>
+          <i class="fas fa-check"></i>
+        </a>
+        <a href="#" class="lang-item" data-lang="ko">
+          <span class="lang-text">한국어</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="pl">
+          <span class="lang-text">Polski</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="pt">
+          <span class="lang-text">Português</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="ru">
+          <span class="lang-text">русский</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="es">
+          <span class="lang-text">Español</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="tr">
+          <span class="lang-text">Türk</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Accessibility Panel -->
+<div class="accessibility-panel" id="accessibilityPanel">
+  <div class="container">
+    <div class="accessibility-panel-header">
+      <h3 data-translate="accessibility-title">Accessibility Options</h3>
+      <button class="close-accessibility-panel" id="closeAccessibilityPanel">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="accessibility-options">
+      <div class="accessibility-section">
+        <h4 data-translate="colorblind-options">Colorblind Options</h4>
+        <div class="colorblind-filters">
+          <button class="filter-btn active" data-filter="normal" data-translate="normal-vision">Normal Vision</button>
+          <button class="filter-btn" data-filter="protanopia" data-translate="protanopia">Protanopia (Red-blind)</button>
+          <button class="filter-btn" data-filter="deuteranopia" data-translate="deuteranopia">Deuteranopia (Green-blind)</button>
+          <button class="filter-btn" data-filter="tritanopia" data-translate="tritanopia">Tritanopia (Blue-blind)</button>
+          <button class="filter-btn" data-filter="high-contrast" data-translate="high-contrast">High Contrast</button>
+          <button class="filter-btn" data-filter="monochrome" data-translate="monochrome">Monochrome</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <h4 data-translate="text-options">Text Options</h4>
+        <div class="text-controls">
+          <button class="text-btn" id="increaseFontSize" data-translate="increase-font">Increase Font Size</button>
+          <button class="text-btn" id="decreaseFontSize" data-translate="decrease-font">Decrease Font Size</button>
+          <button class="text-btn" id="resetFontSize" data-translate="reset-font">Reset Font Size</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <h4 data-translate="other-options">Other Options</h4>
+        <div class="other-controls">
+          <button class="toggle-btn" id="toggleAnimations" data-translate="toggle-animations">Reduce Animations</button>
+          <button class="toggle-btn" id="toggleFocus" data-translate="toggle-focus">Enhanced Focus</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="text-btn" id="doneAccessibilityBtn" style="background: #28a745; color: white; border-color: #28a745; padding: 12px 30px; font-weight: 500;">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG Filters for Colorblind Simulation -->
+<svg class="colorblind-filters-svg">
+  <defs>
+    <!-- Protanopia Filter (Red-blind) -->
+    <filter id="protanopia-filter">
+      <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
+                                           0.558 0.442 0 0 0
+                                           0 0.242 0.758 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+    
+    <!-- Deuteranopia Filter (Green-blind) -->
+    <filter id="deuteranopia-filter">
+      <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
+                                           0.7 0.3 0 0 0
+                                           0 0.3 0.7 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+    
+    <!-- Tritanopia Filter (Blue-blind) -->
+    <filter id="tritanopia-filter">
+      <feColorMatrix type="matrix" values="0.95 0.05 0 0 0
+                                           0 0.433 0.567 0 0
+                                           0 0.475 0.525 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+
+
+<div class="container">
+  <!-- Booking Section -->
+  <div class="booking">
+    <div class="tabs">
+      <button class="tab-link active" data-tab="dest" data-translate="tab-destination">Destination</button>
+      <button class="tab-link" data-tab="hotel" data-translate="tab-hotel">Hotel</button>
+      <button class="tab-link" data-tab="transport" data-translate="tab-transport">Transport</button>
+      <button class="tab-link" data-tab="guide" data-translate="tab-guide">Tour Guide</button>
+      <button class="tab-link" data-tab="payment" data-translate="tab-payment">Payment</button>
+      <button class="tab-link" data-tab="review" data-translate="tab-review">Review</button>
+    </div>
+
+    <!-- Tab contents -->
+    <div id="dest" class="tab-content active">
+      <h2><span data-translate="choose-destination">Choose Destination</span> 🌍</h2>
+      <input type="text" placeholder="Search destination..." id="destSearch" data-translate-placeholder="search-destination"/>
+      <div class="card-grid">
+         <div class="card" data-type="destination" data-id="Lalibela" data-price="120"><img src="lalibela.jpg"><div class="c-body"><div class="title" data-translate="dest-lalibela">Lalibela</div><p class="desc">$120</p></div></div>
+          <div class="card" data-type="destination" data-id="Harar" data-price="120"><img src="harar.jpg"><div class="c-body"><div class="title" data-translate="dest-harar">Harar</div><p class="desc">$120</p></div></div>
+        <div class="card" data-type="destination" data-id="Fasiledes" data-price="120"><img src="fasil.jpg"><div class="c-body"><div class="title" data-translate="dest-fasiledes">Fasiledes</div><p class="desc">$120</p></div></div>
+        
+    <div class="card" data-type="destination" data-id="Axum" data-price="100"><img src="axum.jpg"><div class="c-body"><div class="title" data-translate="dest-axum">Axum</div><p class="desc">$100</p></div></div>
+     
+  </div>
+    
+    </div>
+
+    <div id="hotel" class="tab-content">
+      <h2><span data-translate="hotel-title">Hotel</span> 🏨</h2>
+      <label data-translate="check-in">Check-in</label><input type="date" id="checkin"/>
+      <label data-translate="check-out">Check-out</label><input type="date" id="checkout"/>
+      <label data-translate="guests">Guests</label><input type="number" id="guests" value="2" min="1"/>
+      <div class="card-grid">
+        <div class="card" data-type="hotel" data-id="Hilton Addis" data-price="150"><img src="hotel.1.jpg"><div class="c-body"><div class="title" data-translate="hotel-hilton">Hilton Addis</div><p class="desc">$150/night</p></div></div>
+        <div class="card" data-type="hotel" data-id="Haile Resort" data-price="110"><img src="hotel.2.jpg"><div class="c-body"><div class="title" data-translate="hotel-haile">Haile Resort</div><p class="desc">$110/night</p></div></div>
+      </div>
+    </div>
+
+    <div id="transport" class="tab-content">
+      <h2><span data-translate="transport-title">Transport</span> 🚗✈️</h2>
+      <label data-translate="transport-type">Type</label>
+      <select id="transportType">
+        <option value="Flight" data-price="200" data-translate="transport-flight">Flight ($200)</option>
+        <option value="Car Rental" data-price="70" data-translate="transport-car">Car Rental ($70)</option>
+        <option value="Bus" data-price="20" data-translate="transport-bus">Bus ($20)</option>
+      </select>
+      <label data-translate="travel-date">Travel Date</label><input type="date" id="travelDate"/>
+    </div>
+
+    <div id="guide" class="tab-content">
+      <h2><span data-translate="guide-title">Tour Guide</span> 👩‍💼</h2>
+      <div class="card-grid">
+        <div class="card" data-type="guide" data-id="Abebe" data-price="40"><img src="profile.3.jpg"><div class="c-body"><div class="title" data-translate="guide-abebe">Abebe</div><p class="desc">$40/day</p></div></div>
+        <div class="card" data-type="guide" data-id="Selam" data-price="35"><img src="profile.2.jpg"><div class="c-body"><div class="title" data-translate="guide-selam">Selam</div><p class="desc">$35/day</p></div></div>
+      </div>
+    </div>
+    
+
+    <div id="payment" class="tab-content">
+      <h2><span data-translate="payment-title">Payment</span> 💳</h2>
+      <label data-translate="full-name">Full Name</label><input type="text" id="fullName"/>
+      <label data-translate="email">Email</label><input type="email" id="email"/>
+      <label data-translate="payment-method">Method</label>
+      <select id="paymentMethod">
+        <option value="" data-translate="select-option">Select...</option>
+        <option value="Credit Card" data-translate="credit-card">Credit Card</option>
+        <option value="PayPal" data-translate="paypal">PayPal</option>
+        <option value="Telebirr" data-translate="telebirr">Telebirr</option>
+      </select>
+      <button class="btn" id="confirmBtn" data-translate="confirm-booking">Confirm Booking</button>
+    </div>
+
+    <div id="review" class="tab-content">
+      <h2><span data-translate="review-title">Review</span> 📝</h2>
+      <div id="reviewBox"></div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <aside class="summary">
+    <h3 data-translate="booking-summary">Your Booking Summary</h3>
+    <div class="summary-item"><strong data-translate="summary-destination">Destination:</strong> <span id="s-dest">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-hotel">Hotel:</strong> <span id="s-hotel">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-dates">Dates:</strong> <span id="s-dates">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-guests">Guests:</strong> <span id="s-guests">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-transport">Transport:</strong> <span id="s-transport">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-guide">Guide:</strong> <span id="s-guide">—</span></div>
+    <div class="summary-item"><strong data-translate="summary-payment">Payment:</strong> <span id="s-pay">—</span></div>
+    <div class="total"><span data-translate="total">Total:</span> <span id="s-total">$0</span></div>
+  </aside>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-link');
+  const contents = document.querySelectorAll('.tab-content');
+  const state = {destination:null,destPrice:0,hotel:null,hotelPrice:0,checkin:'',checkout:'',nights:0,guests:2,transportType:'',transportPrice:0,travelDate:'',guide:null,guidePrice:0,paymentMethod:'',fullName:'',email:''};
+
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{ 
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      contents.forEach(c=>c.classList.remove('active'));
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  function money(n){return `$${Number(n||0).toFixed(0)}`}
+  function updateSummary(){
+    document.getElementById('s-dest').textContent = state.destination?state.destination+' ('+money(state.destPrice)+')':'—';
+    document.getElementById('s-hotel').textContent = state.hotel?state.hotel+' ('+money(state.hotelPrice)+'/night)':'—';
+    document.getElementById('s-dates').textContent = (state.checkin&&state.checkout)?state.checkin+'→'+state.checkout+' ('+state.nights+' nights)':'—';
+    document.getElementById('s-guests').textContent = state.guests;
+    document.getElementById('s-transport').textContent = state.transportType?state.transportType+' ('+money(state.transportPrice)+')':'—';
+    document.getElementById('s-guide').textContent = state.guide?state.guide+' ('+money(state.guidePrice)+'/day)':'—';
+    document.getElementById('s-pay').textContent = state.paymentMethod||'—';
+    let total = state.destPrice + state.hotelPrice*state.nights + state.transportPrice + (state.guide?state.guidePrice:0);
+    document.getElementById('s-total').textContent = money(total);
+
+    // review box
+    const box = document.getElementById('reviewBox');
+    box.innerHTML = `
+      <p><strong>Destination:</strong> ${state.destination||'-'}</p>
+      <p><strong>Hotel:</strong> ${state.hotel||'-'}</p>
+      <p><strong>Dates:</strong> ${state.checkin||'-'} → ${state.checkout||'-'} (${state.nights||0} nights)</p>
+      <p><strong>Guests:</strong> ${state.guests||'-'}</p>
+      <p><strong>Transport:</strong> ${state.transportType||'-'}</p>
+      <p><strong>Guide:</strong> ${state.guide||'-'}</p>
+      <p><strong>Payment:</strong> ${state.paymentMethod||'-'}</p>
+      <p><strong>Total:</strong> ${money(total)}</p>
+    `;
+  }
+
+  // Card selection
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      const type = card.dataset.type, id = card.dataset.id, price = Number(card.dataset.price);
+      if(type==='destination'){state.destination=id;state.destPrice=price; document.querySelectorAll('.card[data-type="destination"]').forEach(c=>c.classList.remove('active')); card.classList.add('active');}
+      if(type==='hotel'){state.hotel=id;state.hotelPrice=price; document.querySelectorAll('.card[data-type="hotel"]').forEach(c=>c.classList.remove('active')); card.classList.add('active');}
+      if(type==='guide'){state.guide=id;state.guidePrice=price; document.querySelectorAll('.card[data-type="guide"]').forEach(c=>c.classList.remove('active')); card.classList.add('active');}
+      updateSummary();
+    });
+  });
+
+  // Hotel dates & guests
+  document.getElementById('checkin').addEventListener('change',e=>{state.checkin=e.target.value; calcNights();});
+  document.getElementById('checkout').addEventListener('change',e=>{state.checkout=e.target.value; calcNights();});
+  document.getElementById('guests').addEventListener('input',e=>{state.guests=e.target.value; updateSummary();});
+  function calcNights(){if(state.checkin&&state.checkout){let d1=new Date(state.checkin),d2=new Date(state.checkout);state.nights=Math.max(0,(d2-d1)/(1000*60*60*24));} updateSummary();}
+
+  // Transport
+  document.getElementById('transportType').addEventListener('change',e=>{
+    state.transportType=e.target.value;
+    state.transportPrice = Number(e.target.selectedOptions[0].dataset.price);
+    updateSummary();
+  });
+  document.getElementById('travelDate').addEventListener('change',e=>{state.travelDate=e.target.value; updateSummary();});
+
+  // Payment
+  document.getElementById('fullName').addEventListener('input',e=>{state.fullName=e.target.value;updateSummary();});
+  document.getElementById('email').addEventListener('input',e=>{state.email=e.target.value;updateSummary();});
+  document.getElementById('paymentMethod').addEventListener('change',e=>{state.paymentMethod=e.target.value;updateSummary();});
+
+  // Confirm booking
+  document.getElementById('confirmBtn').addEventListener('click',()=>{
+    alert("Booking Confirmed! Total: "+document.getElementById('s-total').textContent);
+  });
+
+  // Destination search
+  document.getElementById('destSearch').addEventListener('input',e=>{
+    let q = e.target.value.toLowerCase();
+    document.querySelectorAll('#dest .card').forEach(c=>{
+      c.style.display = c.querySelector('.title').textContent.toLowerCase().includes(q)?'':'none';
+    });
+  });
+
+  updateSummary();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

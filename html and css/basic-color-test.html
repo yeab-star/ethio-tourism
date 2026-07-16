@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorblind Filter Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .test-box {
+            width: 150px;
+            height: 80px;
+            margin: 10px;
+            display: inline-block;
+            text-align: center;
+            line-height: 80px;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        
+        .red-box { background: #e74c3c; }
+        .green-box { background: #27ae60; }
+        .blue-box { background: #3498db; }
+        .yellow-box { background: #f39c12; color: black; }
+        .purple-box { background: #9b59b6; }
+        .orange-box { background: #e67e22; }
+        
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .test-btn { background: #007bff; color: white; }
+        .reset-btn { background: #6c757d; color: white; }
+        
+        .status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #dee2e6;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .color-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Colorblind Filter Test</h1>
+    
+    <div class="status" id="status">
+        Status: Ready to test - Original colors visible
+    </div>
+    
+    <div class="instructions">
+        <h3>How to test:</h3>
+        <p>1. Look at the colored boxes below - note their current colors</p>
+        <p>2. Click each filter button and watch how the colors change</p>
+        <p>3. <strong>Monochrome</strong> should make everything gray</p>
+        <p>4. <strong>High Contrast</strong> should make everything very bright</p>
+        <p>5. <strong>Colorblind filters</strong> should shift colors noticeably</p>
+        <p>6. Open browser console (F12) to see detailed debug messages</p>
+    </div>
+    
+    <div class="color-grid">
+        <div class="test-box red-box">RED</div>
+        <div class="test-box green-box">GREEN</div>
+        <div class="test-box blue-box">BLUE</div>
+        <div class="test-box yellow-box">YELLOW</div>
+        <div class="test-box purple-box">PURPLE</div>
+        <div class="test-box orange-box">ORANGE</div>
+    </div>
+    
+    <div>
+        <button class="test-btn" onclick="applyFilter('normal')">Normal Vision</button>
+        <button class="test-btn" onclick="applyFilter('monochrome')">Monochrome</button>
+        <button class="test-btn" onclick="applyFilter('high-contrast')">High Contrast</button>
+    </div>
+    
+    <div>
+        <button class="test-btn" onclick="applyFilter('protanopia')">Protanopia (Red-blind)</button>
+        <button class="test-btn" onclick="applyFilter('deuteranopia')">Deuteranopia (Green-blind)</button>
+        <button class="test-btn" onclick="applyFilter('tritanopia')">Tritanopia (Blue-blind)</button>
+    </div>
+
+    <script>
+        console.log('Colorblind filter test loaded');
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = 'Status: ' + message;
+            console.log('Status:', message);
+        }
+        
+        function applyFilter(filter) {
+            console.log('=== Applying filter:', filter, '===');
+            updateStatus('Applying ' + filter + '...');
+            
+            try {
+                // Clear any existing filters
+                document.body.style.filter = '';
+                document.body.classList.remove('manual-grayscale', 'manual-protanopia', 'manual-deuteranopia', 'manual-tritanopia');
+                
+                // Test if CSS filters are supported
+                const testDiv = document.createElement('div');
+                testDiv.style.filter = 'grayscale(100%)';
+                const filtersSupported = testDiv.style.filter === 'grayscale(100%)';
+                
+                console.log('CSS filters supported:', filtersSupported);
+                
+                switch(filter) {
+                    case 'normal':
+                        updateStatus('Normal vision - original colors');
+                        console.log('✅ Normal vision applied');
+                        break;
+                        
+                    case 'monochrome':
+                        if (filtersSupported) {
+                            document.body.style.filter = 'grayscale(100%) contrast(200%) brightness(130%)';
+                            updateStatus('Monochrome via CSS filter - should be grayscale');
+                            console.log('✅ Monochrome applied via CSS filter');
+                        } else {
+                            // Manual fallback
+                            document.querySelectorAll('.test-box').forEach(box => {
+                                if (box.classList.contains('red-box')) box.style.background = '#666';
+                                if (box.classList.contains('green-box')) box.style.background = '#777';
+                                if (box.classList.contains('blue-box')) box.style.background = '#555';
+                                if (box.classList.contains('yellow-box')) box.style.background = '#999';
+                                if (box.classList.contains('purple-box')) box.style.background = '#444';
+                                if (box.classList.contains('orange-box')) box.style.background = '#888';
+                            });
+                            updateStatus('Monochrome via manual method - should be grayscale');
+                            console.log('✅ Monochrome applied via manual method');
+                        }
+                        break;
+                        
+                    case 'high-contrast':
+                        if (filtersSupported) {
+                            document.body.style.filter = 'contrast(300%) brightness(200%)';
+                            updateStatus('High contrast via CSS filter - should be very bright');
+                            console.log('✅ High contrast applied via CSS filter');
+                        } else {
+                            document.body.style.background = '#ffffff';
+                            document.body.style.color = '#000000';
+                            updateStatus('High contrast via manual method - should be very bright');
+                            console.log('✅ High contrast applied via manual method');
+                        }
+                        break;
+                        
+                    case 'protanopia':
+                        if (filtersSupported) {
+                            document.body.style.filter = 'sepia(0.5) hue-rotate(320deg) saturate(0.6) contrast(1.3)';
+                            updateStatus('Protanopia via CSS filter - red colors should look different');
+                            console.log('✅ Protanopia applied via CSS filter');
+                        } else {
+                            // Manual red-blind simulation
+                            document.querySelectorAll('.red-box, .orange-box').forEach(box => {
+                                box.style.background = '#8B4513'; // Brown instead of red
+                            });
+                            updateStatus('Protanopia via manual method - red/orange should look brown');
+                            console.log('✅ Protanopia applied via manual method');
+                        }
+                        break;
+                        
+                    case 'deuteranopia':
+                        if (filtersSupported) {
+                            document.body.style.filter = 'sepia(0.3) hue-rotate(60deg) saturate(0.7) contrast(1.2)';
+                            updateStatus('Deuteranopia via CSS filter - green colors should look different');
+                            console.log('✅ Deuteranopia applied via CSS filter');
+                        } else {
+                            // Manual green-blind simulation
+                            document.querySelectorAll('.green-box').forEach(box => {
+                                box.style.background = '#DAA520'; // Gold instead of green
+                            });
+                            updateStatus('Deuteranopia via manual method - green should look gold');
+                            console.log('✅ Deuteranopia applied via manual method');
+                        }
+                        break;
+                        
+                    case 'tritanopia':
+                        if (filtersSupported) {
+                            document.body.style.filter = 'sepia(0.4) hue-rotate(180deg) saturate(0.5) contrast(1.4)';
+                            updateStatus('Tritanopia via CSS filter - blue colors should look different');
+                            console.log('✅ Tritanopia applied via CSS filter');
+                        } else {
+                            // Manual blue-blind simulation
+                            document.querySelectorAll('.blue-box, .purple-box').forEach(box => {
+                                box.style.background = '#FF6347'; // Tomato instead of blue
+                            });
+                            updateStatus('Tritanopia via manual method - blue/purple should look tomato');
+                            console.log('✅ Tritanopia applied via manual method');
+                        }
+                        break;
+                }
+                
+                console.log('=== Filter application complete ===');
+                
+            } catch (error) {
+                console.error('❌ Error applying filter:', error);
+                updateStatus('Error: ' + error.message);
+            }
+        }
+        
+        // Test browser capabilities on load
+        window.addEventListener('load', function() {
+            console.log('=== Browser Capability Test ===');
+            console.log('User Agent:', navigator.userAgent);
+            
+            // Test CSS filter support
+            const testDiv = document.createElement('div');
+            testDiv.style.filter = 'grayscale(100%)';
+            
+            if (testDiv.style.filter === 'grayscale(100%)') {
+                console.log('✅ CSS filters supported');
+                updateStatus('Ready - CSS filters supported');
+            } else {
+                console.log('❌ CSS filters NOT supported - will use manual methods');
+                updateStatus('Ready - CSS filters NOT supported, using manual methods');
+            }
+            
+            console.log('=== End Browser Test ===');
+        });
+    </script>
+</body>
+</html>
+        }
+    </style>
+</head>
+<body>
+    <h1>Basic Color Change Test</h1>
+    
+    <div class="status" id="status">
+        Status: Ready to test
+    </div>
+    
+    <div>
+        <div class="test-box red-box" id="box1">RED BOX</div>
+        <div class="test-box green-box" id="box2">GREEN BOX</div>
+        <div class="test-box blue-box" id="box3">BLUE BOX</div>
+        <div class="test-box yellow-box" id="box4">YELLOW BOX</div>
+    </div>
+    
+    <div>
+        <button class="test-btn" onclick="testColorChange()">Test Color Change</button>
+        <button class="test-btn" onclick="testGrayscale()">Test Grayscale</button>
+        <button class="test-btn" onclick="testHighContrast()">Test High Contrast</button>
+        <button class="reset-btn" onclick="resetColors()">Reset Colors</button>
+    </div>
+    
+    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0;">
+        <h3>Instructions:</h3>
+        <p>1. You should see 4 colored boxes above (red, green, blue, yellow)</p>
+        <p>2. Click "Test Color Change" - boxes should change to different colors</p>
+        <p>3. Click "Test Grayscale" - boxes should turn gray</p>
+        <p>4. Click "Test High Contrast" - boxes should become very bright</p>
+        <p>5. Click "Reset Colors" - boxes should return to original colors</p>
+        <p><strong>Open browser console (F12) to see debug messages</strong></p>
+    </div>
+
+    <script>
+        console.log('Basic color test loaded');
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = 'Status: ' + message;
+            console.log('Status updated:', message);
+        }
+        
+        function testColorChange() {
+            console.log('Testing color change...');
+            updateStatus('Changing colors...');
+            
+            try {
+                document.getElementById('box1').style.background = '#e74c3c'; // Different red
+                document.getElementById('box2').style.background = '#27ae60'; // Different green
+                document.getElementById('box3').style.background = '#3498db'; // Different blue
+                document.getElementById('box4').style.background = '#f39c12'; // Different yellow
+                
+                updateStatus('Colors changed successfully!');
+                console.log('✅ Color change successful');
+            } catch (error) {
+                console.error('❌ Error changing colors:', error);
+                updateStatus('Error changing colors: ' + error.message);
+            }
+        }
+        
+        function testGrayscale() {
+            console.log('Testing grayscale...');
+            updateStatus('Applying grayscale...');
+            
+            try {
+                // Method 1: Try CSS filter
+                document.body.style.filter = 'grayscale(100%)';
+                console.log('Applied CSS filter:', document.body.style.filter);
+                
+                if (document.body.style.filter === 'grayscale(100%)') {
+                    updateStatus('Grayscale applied via CSS filter');
+                    console.log('✅ CSS filter method worked');
+                } else {
+                    // Method 2: Change colors manually to gray
+                    console.log('CSS filter failed, trying manual method...');
+                    document.getElementById('box1').style.background = '#666';
+                    document.getElementById('box2').style.background = '#777';
+                    document.getElementById('box3').style.background = '#888';
+                    document.getElementById('box4').style.background = '#999';
+                    updateStatus('Grayscale applied manually');
+                    console.log('✅ Manual grayscale method worked');
+                }
+            } catch (error) {
+                console.error('❌ Error applying grayscale:', error);
+                updateStatus('Error applying grayscale: ' + error.message);
+            }
+        }
+        
+        function testHighContrast() {
+            console.log('Testing high contrast...');
+            updateStatus('Applying high contrast...');
+            
+            try {
+                // Method 1: Try CSS filter
+                document.body.style.filter = 'contrast(300%) brightness(150%)';
+                console.log('Applied CSS filter:', document.body.style.filter);
+                
+                if (document.body.style.filter.includes('contrast')) {
+                    updateStatus('High contrast applied via CSS filter');
+                    console.log('✅ CSS filter method worked');
+                } else {
+                    // Method 2: Change to high contrast colors manually
+                    console.log('CSS filter failed, trying manual method...');
+                    document.getElementById('box1').style.background = '#ff0000'; // Bright red
+                    document.getElementById('box2').style.background = '#00ff00'; // Bright green
+                    document.getElementById('box3').style.background = '#0000ff'; // Bright blue
+                    document.getElementById('box4').style.background = '#ffff00'; // Bright yellow
+                    updateStatus('High contrast applied manually');
+                    console.log('✅ Manual high contrast method worked');
+                }
+            } catch (error) {
+                console.error('❌ Error applying high contrast:', error);
+                updateStatus('Error applying high contrast: ' + error.message);
+            }
+        }
+        
+        function resetColors() {
+            console.log('Resetting colors...');
+            updateStatus('Resetting colors...');
+            
+            try {
+                // Clear CSS filters
+                document.body.style.filter = '';
+                
+                // Reset box colors
+                document.getElementById('box1').style.background = '#ff4757';
+                document.getElementById('box2').style.background = '#2ed573';
+                document.getElementById('box3').style.background = '#3742fa';
+                document.getElementById('box4').style.background = '#ffa502';
+                
+                updateStatus('Colors reset to original');
+                console.log('✅ Colors reset successfully');
+            } catch (error) {
+                console.error('❌ Error resetting colors:', error);
+                updateStatus('Error resetting colors: ' + error.message);
+            }
+        }
+        
+        // Test browser capabilities on load
+        window.addEventListener('load', function() {
+            console.log('=== Browser Capability Test ===');
+            console.log('User Agent:', navigator.userAgent);
+            
+            // Test CSS filter support
+            const testDiv = document.createElement('div');
+            testDiv.style.filter = 'grayscale(100%)';
+            
+            if (testDiv.style.filter === 'grayscale(100%)') {
+                console.log('✅ CSS filters supported');
+                updateStatus('Ready to test - CSS filters supported');
+            } else {
+                console.log('❌ CSS filters NOT supported');
+                updateStatus('Ready to test - CSS filters NOT supported, will use manual methods');
+            }
+            
+            // Test basic JavaScript
+            try {
+                const testElement = document.getElementById('box1');
+                if (testElement) {
+                    console.log('✅ JavaScript and DOM access working');
+                } else {
+                    console.log('❌ Cannot access DOM elements');
+                }
+            } catch (error) {
+                console.error('❌ JavaScript error:', error);
+            }
+            
+            console.log('=== End Browser Test ===');
+        });
+        
+        console.log('Basic color test setup complete');
+    </script>
+</body>
+</html>

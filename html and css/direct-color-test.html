@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Color Change Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .test-box {
+            width: 150px;
+            height: 80px;
+            margin: 10px;
+            display: inline-block;
+            text-align: center;
+            line-height: 80px;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            background: #007bff;
+            color: white;
+        }
+        
+        .status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #dee2e6;
+        }
+        
+        .color-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Direct Color Change Test</h1>
+    
+    <div class="status" id="status">
+        Status: Ready to test - Click buttons to change colors directly
+    </div>
+    
+    <div class="color-grid">
+        <div class="test-box" id="box1" style="background: #e74c3c;">RED</div>
+        <div class="test-box" id="box2" style="background: #27ae60;">GREEN</div>
+        <div class="test-box" id="box3" style="background: #3498db;">BLUE</div>
+        <div class="test-box" id="box4" style="background: #f39c12; color: black;">YELLOW</div>
+        <div class="test-box" id="box5" style="background: #9b59b6;">PURPLE</div>
+        <div class="test-box" id="box6" style="background: #e67e22;">ORANGE</div>
+    </div>
+    
+    <div>
+        <button onclick="applyDirectFilter('normal')">Normal Vision</button>
+        <button onclick="applyDirectFilter('monochrome')">Monochrome</button>
+        <button onclick="applyDirectFilter('protanopia')">Protanopia</button>
+        <button onclick="applyDirectFilter('deuteranopia')">Deuteranopia</button>
+        <button onclick="applyDirectFilter('tritanopia')">Tritanopia</button>
+    </div>
+
+    <script>
+        console.log('Direct color test loaded');
+        
+        // Original colors
+        const originalColors = {
+            box1: '#e74c3c', // red
+            box2: '#27ae60', // green
+            box3: '#3498db', // blue
+            box4: '#f39c12', // yellow
+            box5: '#9b59b6', // purple
+            box6: '#e67e22'  // orange
+        };
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = 'Status: ' + message;
+            console.log('Status:', message);
+        }
+        
+        function applyDirectFilter(filter) {
+            console.log('=== Applying direct filter:', filter, '===');
+            updateStatus('Applying ' + filter + '...');
+            
+            try {
+                const box1 = document.getElementById('box1');
+                const box2 = document.getElementById('box2');
+                const box3 = document.getElementById('box3');
+                const box4 = document.getElementById('box4');
+                const box5 = document.getElementById('box5');
+                const box6 = document.getElementById('box6');
+                
+                switch(filter) {
+                    case 'normal':
+                        box1.style.background = originalColors.box1;
+                        box2.style.background = originalColors.box2;
+                        box3.style.background = originalColors.box3;
+                        box4.style.background = originalColors.box4;
+                        box5.style.background = originalColors.box5;
+                        box6.style.background = originalColors.box6;
+                        updateStatus('Normal vision - original colors restored');
+                        console.log('✅ Normal vision applied');
+                        break;
+                        
+                    case 'monochrome':
+                        box1.style.background = '#666'; // dark gray
+                        box2.style.background = '#777'; // medium gray
+                        box3.style.background = '#555'; // darker gray
+                        box4.style.background = '#999'; // light gray
+                        box5.style.background = '#444'; // very dark gray
+                        box6.style.background = '#888'; // medium-light gray
+                        updateStatus('Monochrome - all colors are now grayscale');
+                        console.log('✅ Monochrome applied - colors changed to grayscale');
+                        break;
+                        
+                    case 'protanopia':
+                        // Red-blind: reds appear brown/yellow
+                        box1.style.background = '#8B4513'; // brown instead of red
+                        box2.style.background = originalColors.box2; // green stays
+                        box3.style.background = originalColors.box3; // blue stays
+                        box4.style.background = originalColors.box4; // yellow stays
+                        box5.style.background = '#4B0082'; // indigo instead of purple
+                        box6.style.background = '#DAA520'; // gold instead of orange
+                        updateStatus('Protanopia - red colors changed to brown/gold');
+                        console.log('✅ Protanopia applied - red colors changed');
+                        break;
+                        
+                    case 'deuteranopia':
+                        // Green-blind: greens appear yellow/brown
+                        box1.style.background = originalColors.box1; // red stays
+                        box2.style.background = '#DAA520'; // gold instead of green
+                        box3.style.background = originalColors.box3; // blue stays
+                        box4.style.background = '#FFD700'; // brighter yellow
+                        box5.style.background = '#8B008B'; // dark magenta instead of purple
+                        box6.style.background = originalColors.box6; // orange stays
+                        updateStatus('Deuteranopia - green colors changed to gold/yellow');
+                        console.log('✅ Deuteranopia applied - green colors changed');
+                        break;
+                        
+                    case 'tritanopia':
+                        // Blue-blind: blues appear green/yellow
+                        box1.style.background = originalColors.box1; // red stays
+                        box2.style.background = originalColors.box2; // green stays
+                        box3.style.background = '#32CD32'; // lime instead of blue
+                        box4.style.background = originalColors.box4; // yellow stays
+                        box5.style.background = '#DC143C'; // crimson instead of purple
+                        box6.style.background = originalColors.box6; // orange stays
+                        updateStatus('Tritanopia - blue colors changed to lime/crimson');
+                        console.log('✅ Tritanopia applied - blue colors changed');
+                        break;
+                }
+                
+                console.log('=== Direct filter application complete ===');
+                
+            } catch (error) {
+                console.error('❌ Error applying direct filter:', error);
+                updateStatus('Error: ' + error.message);
+            }
+        }
+        
+        updateStatus('Ready - Click buttons to see immediate color changes');
+    </script>
+</body>
+</html>

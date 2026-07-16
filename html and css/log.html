@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-translate="page-title-login">Login / Sign Up | Travel 365 Days</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="language-selector.js"></script>
+  <style>
+    body {
+      background: url(first2.jpg) no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 20px 60px;
+    }
+
+    .auth-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      }
+    }
+
+    .auth-container h2 { 
+      margin-bottom: 30px; 
+      color: #2c3e50;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .tab-buttons {
+      display: flex;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+
+    .tab-buttons button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      background: transparent;
+      color: #6c757d;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .tab-buttons button.active {
+      background: #e74c3c;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+    }
+
+    form {
+      display: none;
+      text-align: left;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    form.active { 
+      display: block; 
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus { 
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .submit-btn:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+    }
+
+    .submit-btn.signup-btn {
+      background: linear-gradient(135deg, #27ae60, #229954);
+    }
+
+    .submit-btn.signup-btn:hover {
+      box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+    }
+
+    .error {
+      color: white;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      display: none;
+      animation: shake 0.3s;
+      font-size: 14px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 768px) {
+      .login-main {
+        padding: 100px 15px 40px;
+      }
+      
+      .auth-container {
+        padding: 30px 20px;
+      }
+      
+      .auth-container h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="modern-header">
+    <div class="nav-container">
+      <div class="logo">
+        <h1><i class="fas fa-globe-africa"></i> <span data-translate="site-title">Travel 365 Days</span></h1>
+      </div>
+      <nav class="main-nav">
+        <a href="first.html" class="nav-link" data-translate="nav-home">Home</a>
+        <a href="five.html" class="nav-link" data-translate="nav-explore">Explore Ethiopia</a>
+        <a href="four.html" class="nav-link" data-translate="nav-things">Things to Do</a>
+        <a href="thre.html" class="nav-link" data-translate="nav-plan">Plan & Book</a>
+        <a href="second.html" class="nav-link" data-translate="nav-about">About</a>
+        
+        <!-- Language Button -->
+        <button class="nav-link language-btn" id="languageBtn" data-translate="nav-language">
+          <i class="fas fa-globe"></i> Language
+        </button>
+
+        <!-- Accessibility Button -->
+        <button class="nav-link accessibility-btn" id="accessibilityBtn" data-translate="nav-accessibility">
+          <i class="fas fa-universal-access"></i> Accessibility
+        </button>
+
+        <a href="log.html" class="nav-link login-btn active" data-translate="nav-login">Login</a>
+      </nav>
+      <div class="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language Bar -->
+  <div class="language-bar" id="languageBar">
+    <div class="container">
+      <div class="language-bar-header">
+        <h3>Select your language:</h3>
+        <button class="close-lang-bar" id="closeLangBar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="language-grid">
+        <div class="language-column">
+          <a href="#" class="lang-item" data-lang="ar">
+            <span class="lang-text">العربية</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="am">
+            <span class="lang-text">አማርኛ</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="zh">
+            <span class="lang-text">中文</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="nl">
+            <span class="lang-text">Nederlands</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="fr">
+            <span class="lang-text">français</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="de">
+            <span class="lang-text">Deutsch</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="it">
+            <span class="lang-text">Italiano</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="ja">
+            <span class="lang-text">日本語 (にほんご)</span>
+          </a>
+        </div>
+        <div class="language-column">
+          <a href="#" class="lang-item active" data-lang="en">
+            <span class="lang-text">English</span>
+            <i class="fas fa-check"></i>
+          </a>
+          <a href="#" class="lang-item" data-lang="ko">
+            <span class="lang-text">한국어</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="pl">
+            <span class="lang-text">Polski</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="pt">
+            <span class="lang-text">Português</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="ru">
+            <span class="lang-text">русский</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="es">
+            <span class="lang-text">Español</span>
+          </a>
+          <a href="#" class="lang-item" data-lang="tr">
+            <span class="lang-text">Türk</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility Panel -->
+  <div class="accessibility-panel" id="accessibilityPanel">
+    <div class="container">
+      <div class="accessibility-panel-header">
+        <h3 data-translate="accessibility-title">Accessibility Options</h3>
+        <button class="close-accessibility-panel" id="closeAccessibilityPanel">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="accessibility-options">
+        <div class="accessibility-section">
+          <h4 data-translate="colorblind-options">Colorblind Options</h4>
+          <div class="colorblind-filters">
+            <button class="filter-btn active" data-filter="normal" data-translate="normal-vision">Normal Vision</button>
+            <button class="filter-btn" data-filter="protanopia" data-translate="protanopia">Protanopia (Red-blind)</button>
+            <button class="filter-btn" data-filter="deuteranopia" data-translate="deuteranopia">Deuteranopia (Green-blind)</button>
+            <button class="filter-btn" data-filter="tritanopia" data-translate="tritanopia">Tritanopia (Blue-blind)</button>
+            <button class="filter-btn" data-filter="high-contrast" data-translate="high-contrast">High Contrast</button>
+            <button class="filter-btn" data-filter="monochrome" data-translate="monochrome">Monochrome</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <h4 data-translate="text-options">Text Options</h4>
+          <div class="text-controls">
+            <button class="text-btn" id="increaseFontSize" data-translate="increase-font">Increase Font Size</button>
+            <button class="text-btn" id="decreaseFontSize" data-translate="decrease-font">Decrease Font Size</button>
+            <button class="text-btn" id="resetFontSize" data-translate="reset-font">Reset Font Size</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <h4 data-translate="other-options">Other Options</h4>
+          <div class="other-controls">
+            <button class="toggle-btn" id="toggleAnimations" data-translate="toggle-animations">Reduce Animations</button>
+            <button class="toggle-btn" id="toggleFocus" data-translate="toggle-focus">Enhanced Focus</button>
+          </div>
+        </div>
+        <div class="accessibility-section">
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="text-btn" id="doneAccessibilityBtn" style="background: #28a745; color: white; border-color: #28a745; padding: 12px 30px; font-weight: 500;">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Filters for Colorblind Simulation -->
+  <svg class="colorblind-filters-svg">
+    <defs>
+      <!-- Protanopia Filter (Red-blind) -->
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
+                                             0.558 0.442 0 0 0
+                                             0 0.242 0.758 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+      
+      <!-- Deuteranopia Filter (Green-blind) -->
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
+                                             0.7 0.3 0 0 0
+                                             0 0.3 0.7 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+      
+      <!-- Tritanopia Filter (Blue-blind) -->
+      <filter id="tritanopia-filter">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0
+                                             0 0.433 0.567 0 0
+                                             0 0.475 0.525 0 0
+                                             0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="login-main">
+  <main class="login-main">
+    <div class="auth-container">
+      <div class="tab-buttons">
+        <button id="loginTab" class="active" data-translate="login-tab">Login</button>
+        <button id="signupTab" data-translate="signup-tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="active">
+        <h2 data-translate="login-title">Login</h2>
+        
+        <div class="form-group">
+          <label for="loginEmail" data-translate="email-label">Email</label>
+          <input type="email" id="loginEmail" data-translate-placeholder="email-placeholder" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPassword" data-translate="password-label">Password</label>
+          <input type="password" id="loginPassword" data-translate-placeholder="password-placeholder" placeholder="Enter your password" required>
+        </div>
+        
+        <button type="submit" class="submit-btn" data-translate="login-button">Login</button>
+        <div id="loginError" class="error"></div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm">
+        <h2 data-translate="signup-title">Create Account</h2>
+        
+        <div class="form-group">
+          <label for="signupName" data-translate="fullname-label">Full Name</label>
+          <input type="text" id="signupName" data-translate-placeholder="fullname-placeholder" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signupEmail" data-translate="email-label">Email</label>
+          <input type="email" id="signupEmail" data-translate-placeholder="email-placeholder" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signupPassword" data-translate="password-label">Password</label>
+          <input type="password" id="signupPassword" data-translate-placeholder="password-min-placeholder" placeholder="Password (min 6 chars)" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signupConfirm" data-translate="confirm-password-label">Confirm Password</label>
+          <input type="password" id="signupConfirm" data-translate-placeholder="confirm-password-placeholder" placeholder="Confirm your password" required>
+        </div>
+        
+        <button type="submit" class="submit-btn signup-btn" data-translate="signup-button">Sign Up</button>
+        <div id="signupError" class="error"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Tab Switching
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginForm.classList.add("active");
+      signupForm.classList.remove("active");
+    });
+
+    signupTab.addEventListener("click", () => {
+      signupTab.classList.add("active");
+      loginTab.classList.remove("active");
+      signupForm.classList.add("active");
+      loginForm.classList.remove("active");
+    });
+
+    // Get translated error messages
+    function getErrorMessage(key) {
+      const currentLang = localStorage.getItem('selectedLanguage') || 'en';
+      const translations = {
+        en: {
+          'invalid-email': '❌ Enter a valid email.',
+          'empty-password': '❌ Password cannot be empty.',
+          'login-success': '✅ Login successful!',
+          'name-too-short': '❌ Full name must be at least 3 characters.',
+          'invalid-email-signup': '❌ Please enter a valid email address.',
+          'password-too-short': '❌ Password must be at least 6 characters.',
+          'passwords-no-match': '❌ Passwords do not match.',
+          'signup-success': '🎉 Account created successfully!'
+        },
+        am: {
+          'invalid-email': '❌ ትክክለgnኛ ኢሜይል ያስገቡ።',
+          'empty-password': '❌ የይለፍ ቃል ባዶ ሊሆን አይችልም።',
+          'login-success': '✅ በተሳካ ሁኔታ ገብተዋል!',
+          'name-too-short': '❌ ሙሉ ስም ቢያንስ 3 ቁምፊዎች ሊሆን አለበት።',
+          'invalid-email-signup': '❌ እባክዎ ትክክለኛ ኢሜይል አድራሻ ያስገቡ።',
+          'password-too-short': '❌ የይለፍ ቃል ቢያንስ 6 ቁምፊዎች ሊሆን አለበት።',
+          'passwords-no-match': '❌ የይለፍ ቃሎች አይዛመዱም።',
+          'signup-success': '🎉 መለያ በተሳካ ሁኔታ ተፈጥሯል!'
+        },
+        ar: {
+          'invalid-email': '❌ أدخل بريد إلكتروني صحيح.',
+          'empty-password': '❌ لا يمكن أن تكون كلمة المرور فارغة.',
+          'login-success': '✅ تم تسجيل الدخول بنجاح!',
+          'name-too-short': '❌ يجب أن يكون الاسم الكامل 3 أحرف على الأقل.',
+          'invalid-email-signup': '❌ يرجى إدخال عنوان بريد إلكتروني صحيح.',
+          'password-too-short': '❌ يجب أن تكون كلمة المرور 6 أحرف على الأقل.',
+          'passwords-no-match': '❌ كلمات المرور غير متطابقة.',
+          'signup-success': '🎉 تم إنشاء الحساب بنجاح!'
+        },
+        es: {
+          'invalid-email': '❌ Ingresa un email válido.',
+          'empty-password': '❌ La contraseña no puede estar vacía.',
+          'login-success': '✅ ¡Inicio de sesión exitoso!',
+          'name-too-short': '❌ El nombre completo debe tener al menos 3 caracteres.',
+          'invalid-email-signup': '❌ Por favor ingresa una dirección de email válida.',
+          'password-too-short': '❌ La contraseña debe tener al menos 6 caracteres.',
+          'passwords-no-match': '❌ Las contraseñas no coinciden.',
+          'signup-success': '🎉 ¡Cuenta creada exitosamente!'
+        },
+        fr: {
+          'invalid-email': '❌ Entrez un email valide.',
+          'empty-password': '❌ Le mot de passe ne peut pas être vide.',
+          'login-success': '✅ Connexion réussie!',
+          'name-too-short': '❌ Le nom complet doit contenir au moins 3 caractères.',
+          'invalid-email-signup': '❌ Veuillez entrer une adresse email valide.',
+          'password-too-short': '❌ Le mot de passe doit contenir au moins 6 caractères.',
+          'passwords-no-match': '❌ Les mots de passe ne correspondent pas.',
+          'signup-success': '🎉 Compte créé avec succès!'
+        }
+      };
+      
+      return translations[currentLang]?.[key] || translations.en[key];
+    }
+
+    // Login Validation
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      const errorMsg = document.getElementById("loginError");
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (!emailPattern.test(email)) {
+        errorMsg.textContent = getErrorMessage('invalid-email');
+        errorMsg.style.display = "block";
+      } else if (password.trim() === "") {
+        errorMsg.textContent = getErrorMessage('empty-password');
+        errorMsg.style.display = "block";
+      } else {
+        errorMsg.style.display = "none";
+        alert(getErrorMessage('login-success'));
+        window.location.href = "first.html";
+      }
+    });
+
+    // Signup Validation
+    signupForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("signupConfirm").value;
+      const errorMsg = document.getElementById("signupError");
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (name.length < 3) {
+        errorMsg.textContent = getErrorMessage('name-too-short');
+        errorMsg.style.display = "block";
+      } else if (!emailPattern.test(email)) {
+        errorMsg.textContent = getErrorMessage('invalid-email-signup');
+        errorMsg.style.display = "block";
+      } else if (password.length < 6) {
+        errorMsg.textContent = getErrorMessage('password-too-short');
+        errorMsg.style.display = "block";
+      } else if (password !== confirmPassword) {
+        errorMsg.textContent = getErrorMessage('passwords-no-match');
+        errorMsg.style.display = "block";
+      } else {
+        errorMsg.style.display = "none";
+        alert(getErrorMessage('signup-success'));
+        loginTab.click(); // Switch to login tab automatically
+      }
+    });
+  </script>
+</body>
+</html>

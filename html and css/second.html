@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="page-title-about">Travel 365 Days - About Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style2.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="language-selector.js"></script>
+</head>
+<body>
+
+<!-- Header / Navbar -->
+<header class="modern-header">
+  <div class="nav-container">
+    <div class="logo">
+      <h1><i class="fas fa-globe-africa"></i> <span data-translate="site-title">Travel 365 Days</span></h1>
+    </div>
+    <nav class="main-nav">
+      <a href="first.html" class="nav-link" data-translate="nav-home">Home</a>
+      <a href="five.html" class="nav-link" data-translate="nav-explore">Explore Ethiopia</a>
+      <a href="four.html" class="nav-link" data-translate="nav-things">Things to Do</a>
+      <a href="thre.html" class="nav-link" data-translate="nav-plan">Plan & Book</a>
+      <a href="second.html" class="nav-link active" data-translate="nav-about">About</a>
+      
+      <!-- Language Button -->
+      <button class="nav-link language-btn" id="languageBtn" data-translate="nav-language">
+        <i class="fas fa-globe"></i> Language
+      </button>
+
+      <!-- Accessibility Button -->
+      <button class="nav-link accessibility-btn" id="accessibilityBtn" data-translate="nav-accessibility">
+        <i class="fas fa-universal-access"></i> Accessibility
+      </button>
+
+      <a href="log.html" class="nav-link login-btn" data-translate="nav-login">Login</a>
+    </nav>
+    <div class="mobile-menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Language Bar -->
+<div class="language-bar" id="languageBar">
+  <div class="container">
+    <div class="language-bar-header">
+      <h3>Select your language:</h3>
+      <button class="close-lang-bar" id="closeLangBar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="language-grid">
+      <div class="language-column">
+        <a href="#" class="lang-item" data-lang="ar">
+          <span class="lang-text">العربية</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="am">
+          <span class="lang-text">አማርኛ</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="zh">
+          <span class="lang-text">中文</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="nl">
+          <span class="lang-text">Nederlands</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="fr">
+          <span class="lang-text">français</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="de">
+          <span class="lang-text">Deutsch</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="it">
+          <span class="lang-text">Italiano</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="ja">
+          <span class="lang-text">日本語 (にほんご)</span>
+        </a>
+      </div>
+      <div class="language-column">
+        <a href="#" class="lang-item active" data-lang="en">
+          <span class="lang-text">English</span>
+          <i class="fas fa-check"></i>
+        </a>
+        <a href="#" class="lang-item" data-lang="ko">
+          <span class="lang-text">한국어</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="pl">
+          <span class="lang-text">Polski</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="pt">
+          <span class="lang-text">Português</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="ru">
+          <span class="lang-text">русский</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="es">
+          <span class="lang-text">Español</span>
+        </a>
+        <a href="#" class="lang-item" data-lang="tr">
+          <span class="lang-text">Türk</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Accessibility Panel -->
+<div class="accessibility-panel" id="accessibilityPanel">
+  <div class="container">
+    <div class="accessibility-panel-header">
+      <h3 data-translate="accessibility-title">Accessibility Options</h3>
+      <button class="close-accessibility-panel" id="closeAccessibilityPanel">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="accessibility-options">
+      <div class="accessibility-section">
+        <h4 data-translate="colorblind-options">Colorblind Options</h4>
+        <div class="colorblind-filters">
+          <button class="filter-btn active" data-filter="normal" data-translate="normal-vision">Normal Vision</button>
+          <button class="filter-btn" data-filter="protanopia" data-translate="protanopia">Protanopia (Red-blind)</button>
+          <button class="filter-btn" data-filter="deuteranopia" data-translate="deuteranopia">Deuteranopia (Green-blind)</button>
+          <button class="filter-btn" data-filter="tritanopia" data-translate="tritanopia">Tritanopia (Blue-blind)</button>
+          <button class="filter-btn" data-filter="high-contrast" data-translate="high-contrast">High Contrast</button>
+          <button class="filter-btn" data-filter="monochrome" data-translate="monochrome">Monochrome</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <h4 data-translate="text-options">Text Options</h4>
+        <div class="text-controls">
+          <button class="text-btn" id="increaseFontSize" data-translate="increase-font">Increase Font Size</button>
+          <button class="text-btn" id="decreaseFontSize" data-translate="decrease-font">Decrease Font Size</button>
+          <button class="text-btn" id="resetFontSize" data-translate="reset-font">Reset Font Size</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <h4 data-translate="other-options">Other Options</h4>
+        <div class="other-controls">
+          <button class="toggle-btn" id="toggleAnimations" data-translate="toggle-animations">Reduce Animations</button>
+          <button class="toggle-btn" id="toggleFocus" data-translate="toggle-focus">Enhanced Focus</button>
+        </div>
+      </div>
+      <div class="accessibility-section">
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="text-btn" id="doneAccessibilityBtn" style="background: #28a745; color: white; border-color: #28a745; padding: 12px 30px; font-weight: 500;">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG Filters for Colorblind Simulation -->
+<svg class="colorblind-filters-svg">
+  <defs>
+    <!-- Protanopia Filter (Red-blind) -->
+    <filter id="protanopia-filter">
+      <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
+                                           0.558 0.442 0 0 0
+                                           0 0.242 0.758 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+    
+    <!-- Deuteranopia Filter (Green-blind) -->
+    <filter id="deuteranopia-filter">
+      <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
+                                           0.7 0.3 0 0 0
+                                           0 0.3 0.7 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+    
+    <!-- Tritanopia Filter (Blue-blind) -->
+    <filter id="tritanopia-filter">
+      <feColorMatrix type="matrix" values="0.95 0.05 0 0 0
+                                           0 0.433 0.567 0 0
+                                           0 0.475 0.525 0 0
+                                           0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- About Us Section -->
+<section id="about-us" class="about-section">
+
+  <div class="container">
+    <h2 class="section-title" data-translate="about-title">🌍 About Us</h2>
+    <p class="intro-text" data-translate="about-intro">At Travel 365 Days, we offer a full travel management system designed to make your journey smooth, safe, and exciting. Here's what we offer:</p>
+
+    <div class="features-grid">
+      <div class="feature-card" data-translate="feature-booking">1. Tourist Booking (Hotels, Tours, Transport)</div>
+      <div class="feature-card" data-translate="feature-guide">2. Tour Guide Info & Assignments</div>
+      <div class="feature-card" data-translate="feature-destinations">3. Destination Highlights & Info</div>
+      <div class="feature-card" data-translate="feature-reviews">4. Reviews & Ratings</div>
+      <div class="feature-card" data-translate="feature-itinerary">5. Travel Itinerary Planner</div>
+      <div class="feature-card" data-translate="feature-profile">6. User Profile & Preferences</div>
+      <div class="feature-card" data-translate="feature-map">7. Real-Time Map & Navigation</div>
+      <div class="feature-card" data-translate="feature-multilingual">8. Multilingual Support</div>
+      <div class="feature-card" data-translate="feature-emergency">9. Emergency Contact / Help Desk</div>
+      <div class="feature-card" data-translate="feature-payment">10. Online Payment Integration</div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
+

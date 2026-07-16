@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Accessibility Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .accessibility-btn {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        
+        .accessibility-btn:hover {
+            background: #8e44ad;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #666;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h4 {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #666;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .filter-btn:hover {
+            background: #f8f9fa;
+            border-color: #ccc;
+        }
+        
+        .filter-btn.active {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+        
+        .done-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .done-btn:hover {
+            background: #218838;
+        }
+        
+        .test-content {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Accessibility Test</h1>
+    
+    <p>This is a minimal test to check if the accessibility modal works properly.</p>
+    
+    <div class="test-content">
+        <h2>Test Content</h2>
+        <p>This content will change colors when you apply accessibility filters.</p>
+        <p>Try different colorblind filters to see the effect.</p>
+    </div>
+    
+    <button class="accessibility-btn" id="accessibilityBtn">
+        🔧 Accessibility Options
+    </button>
+    
+    <div class="modal" id="accessibilityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Accessibility Options</h3>
+                <button class="close-btn" id="closeBtn">×</button>
+            </div>
+            
+            <div class="section">
+                <h4>Colorblind Options</h4>
+                <div class="button-grid">
+                    <button class="filter-btn active" data-filter="normal">Normal Vision</button>
+                    <button class="filter-btn" data-filter="high-contrast">High Contrast</button>
+                    <button class="filter-btn" data-filter="monochrome">Monochrome</button>
+                    <button class="filter-btn" data-filter="protanopia">Protanopia</button>
+                    <button class="filter-btn" data-filter="deuteranopia">Deuteranopia</button>
+                    <button class="filter-btn" data-filter="tritanopia">Tritanopia</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h4>Font Size</h4>
+                <div class="button-grid">
+                    <button class="filter-btn" id="increaseFont">Increase Font</button>
+                    <button class="filter-btn" id="decreaseFont">Decrease Font</button>
+                    <button class="filter-btn" id="resetFont">Reset Font</button>
+                </div>
+            </div>
+            
+            <button class="done-btn" id="doneBtn">Done</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('Simple accessibility test loaded');
+        
+        const accessBtn = document.getElementById('accessibilityBtn');
+        const modal = document.getElementById('accessibilityModal');
+        const closeBtn = document.getElementById('closeBtn');
+        const doneBtn = document.getElementById('doneBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+        
+        console.log('Found elements:', {
+            accessBtn: !!accessBtn,
+            modal: !!modal,
+            filterBtns: filterBtns.length
+        });
+        
+        // Open modal
+        accessBtn.onclick = function() {
+            console.log('Accessibility button clicked');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            console.log('Modal should be visible now');
+        };
+        
+        // Close modal functions
+        function closeModal() {
+            console.log('Closing modal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        
+        closeBtn.onclick = closeModal;
+        doneBtn.onclick = closeModal;
+        
+        // Close on background click
+        modal.onclick = function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Prevent modal content clicks from closing modal
+        modal.querySelector('.modal-content').onclick = function(e) {
+            e.stopPropagation();
+        };
+        
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const filter = this.dataset.filter;
+                console.log('Filter clicked:', filter);
+                
+                // Remove active from all filter buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Apply filter
+                document.body.style.filter = '';
+                
+                switch(filter) {
+                    case 'normal':
+                        console.log('Applied normal vision');
+                        break;
+                    case 'high-contrast':
+                        document.body.style.filter = 'contrast(200%) brightness(150%)';
+                        console.log('Applied high contrast');
+                        break;
+                    case 'monochrome':
+                        document.body.style.filter = 'grayscale(100%) contrast(150%)';
+                        console.log('Applied monochrome');
+                        break;
+                    case 'protanopia':
+                        document.body.style.filter = 'hue-rotate(30deg) saturate(0.7)';
+                        console.log('Applied protanopia');
+                        break;
+                    case 'deuteranopia':
+                        document.body.style.filter = 'hue-rotate(-30deg) saturate(0.8)';
+                        console.log('Applied deuteranopia');
+                        break;
+                    case 'tritanopia':
+                        document.body.style.filter = 'hue-rotate(90deg) saturate(0.6)';
+                        console.log('Applied tritanopia');
+                        break;
+                }
+                
+                console.log('Filter applied, modal stays open');
+                
+                // Modal stays open - do NOT close it
+                return false;
+            };
+        });
+        
+        // Font size controls
+        document.getElementById('increaseFont').onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Increase font clicked');
+            document.body.style.fontSize = '1.2em';
+            return false;
+        };
+        
+        document.getElementById('decreaseFont').onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Decrease font clicked');
+            document.body.style.fontSize = '0.9em';
+            return false;
+        };
+        
+        document.getElementById('resetFont').onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Reset font clicked');
+            document.body.style.fontSize = '';
+            return false;
+        };
+        
+        console.log('Simple accessibility test setup complete');
+    </script>
+</body>
+</html>
